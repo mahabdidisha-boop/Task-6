@@ -1,0 +1,19 @@
+import requests
+from prettytable import PrettyTable
+
+cities = ["Mumbai", "Delhi", "Chennai", "Kolkata", "Bengaluru"]
+table = PrettyTable()
+table.field_names = ["City", "Description", "Temperature"]
+
+for city in cities:
+    url = f"https://wttr.in/{city}?format=%C+%t"
+    response = requests.get(url)
+    if response.status_code == 200:
+        data = response.text.strip().split(" ")
+        description = " ".join(data[:-1])
+        temperature = data[-1]
+        table.add_row([city, description, temperature])
+    else:
+        table.add_row([city, "N/A", "N/A"])
+
+print(table)
